@@ -15,6 +15,8 @@
     .red{color:#ff3b3b}
     .hero{text-align:center;padding:60px 20px}
     .logo{font-size:28px;font-weight:bold;margin-bottom:10px}
+    .counter{font-size:20px;color:#ff3b3b;margin-top:10px}
+    .popup{position:fixed;bottom:20px;left:20px;background:#161616;padding:15px;border-radius:8px;display:none}
   </style>
 </head>
 <body>
@@ -24,6 +26,7 @@
     <h1>TRANSFORME R$50 EM R$300 COM NOSSAS ENTRADAS 🔥</h1>
     <p>Copie e cole nossas entradas e lucre todos os dias</p>
     <a href="https://wa.me/5531984552109?text=Quero%20entrar%20no%20VIP" class="btn">ENTRAR NO VIP AGORA</a>
+    <div class="counter">⏳ Restam apenas <span id="vagas">15</span> vagas hoje</div>
   </section>
 
   <div class="container">
@@ -43,9 +46,8 @@
     </div>
 
     <div class="card">
-      <h2>🔥 Últimas Vagas</h2>
-      <p>17 pessoas entraram hoje</p>
-      <p>Restam poucas vagas disponíveis</p>
+      <h2>📸 Provas Reais</h2>
+      <p>Prints de resultados e ganhos todos os dias no grupo VIP</p>
     </div>
 
     <div class="card">
@@ -55,6 +57,28 @@
     </div>
 
   </div>
+
+  <div class="popup" id="popup">
+    🔥 Alguém acabou de entrar no VIP!
+  </div>
+
+  <script>
+    // contador de vagas
+    let vagas = 15;
+    setInterval(() => {
+      if(vagas > 5){
+        vagas--;
+        document.getElementById('vagas').innerText = vagas;
+      }
+    }, 5000);
+
+    // popup fake
+    setInterval(() => {
+      const popup = document.getElementById('popup');
+      popup.style.display = 'block';
+      setTimeout(() => popup.style.display = 'none', 3000);
+    }, 8000);
+  </script>
 
 </body>
 </html>
